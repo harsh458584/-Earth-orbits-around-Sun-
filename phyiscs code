@@ -1,0 +1,24 @@
+# proving and plottomg a graph of sun revolution arounbd a earth in a year 
+import matplotlib.pyplot as plt 
+import numpy as np 
+# define parameters 
+#time in days 
+time = np.linspace(0,365,1000)
+# radius earth orbit using astronmical unit (au) , using the  value au = 1 
+radius = 1 
+# using the newton mechanis to calculate the postion of sun 
+# sun is at center of the orbit 
+# calulating x y cordinates of sun 
+x = radius*np.cos(2*np.pi*time/365)
+y =radius*np.sin(2*np.pi*time/365)
+#plotting the graph 
+plt.figure(figsize=(8,8))
+plt.plot(x,y,label = 'earth revolution around sun')
+plt.scatter(0,0, color  = 'blue', label = 'sun')
+plt.title('earth  revolution around sun in a year')
+plt.xlabel('x(au)')
+plt.ylabel('y(au)')
+plt.legend()
+plt.grid()
+plt.axis('equal')
+plt.show()
